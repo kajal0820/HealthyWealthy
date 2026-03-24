@@ -1,0 +1,155 @@
+{
+  "project_name": "Healthy Wealthy",
+  "theme_strategy": {
+    "mode": "dark",
+    "archetype": "The Performance Pro (Tactical Fitness)",
+    "emotional_goal": "Power, Precision, Progress, Clarity",
+    "visual_style": "High-contrast dark mode with neon accents, bento grids, and glassmorphism."
+  },
+  "typography": {
+    "primary_font": "Barlow Condensed",
+    "secondary_font": "Manrope",
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "scale": {
+      "h1": "text-6xl md:text-8xl font-black tracking-tighter uppercase",
+      "h2": "text-4xl md:text-5xl font-bold tracking-tight uppercase",
+      "h3": "text-2xl md:text-3xl font-bold tracking-tight",
+      "body": "text-base md:text-lg font-normal tracking-normal leading-relaxed",
+      "label": "text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground"
+    }
+  },
+  "colors": {
+    "base": {
+      "background": "#050505",
+      "foreground": "#FAFAFA",
+      "card": "#0A0A0A",
+      "card_foreground": "#FFFFFF",
+      "popover": "#0A0A0A",
+      "popover_foreground": "#FFFFFF",
+      "border": "#27272A"
+    },
+    "brand": {
+      "primary": "#39FF14",
+      "primary_foreground": "#000000",
+      "secondary": "#1A1A1A",
+      "secondary_foreground": "#FFFFFF",
+      "accent": "#CCFF00",
+      "accent_foreground": "#000000",
+      "muted": "#18181B",
+      "muted_foreground": "#A1A1AA"
+    },
+    "functional": {
+      "success": "#22C55E",
+      "warning": "#EAB308",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    },
+     "gradients": {
+        "glow": "radial-gradient(circle, rgba(57,255,20,0.15) 0%, rgba(0,0,0,0) 70%)",
+        "surface": "linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%)"
+    }
+  },
+  "spacing": {
+    "container_padding": "p-6 md:p-12 lg:p-16",
+    "section_gap": "gap-12 md:gap-24",
+    "element_gap": "gap-4 md:gap-8",
+    "border_radius": "rounded-none md:rounded-sm"
+  },
+  "layout_strategies": {
+    "marketing": {
+      "grid": "grid-cols-1 md:grid-cols-12 gap-8",
+      "hero": "h-screen flex items-center justify-center relative overflow-hidden",
+      "features": "grid grid-cols-1 md:grid-cols-3 gap-8"
+    },
+    "dashboard": {
+      "grid": "grid-cols-1 md:grid-cols-4 gap-4",
+      "widgets": "bg-card border border-border/40 p-6 flex flex-col justify-between"
+    }
+  },
+  "components": {
+     "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase font-bold tracking-widest px-8 py-4 transition-all hover:scale-105",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-none uppercase font-bold tracking-widest px-8 py-4 border border-border/50",
+        "ghost": "hover:bg-accent hover:text-accent-foreground rounded-none uppercase font-bold tracking-widest px-6 py-3"
+     },
+     "cards": {
+        "base": "bg-card border border-border/20 relative overflow-hidden group hover:border-primary/50 transition-colors duration-500",
+        "glass": "bg-black/40 backdrop-blur-xl border border-white/10"
+     },
+     "inputs": {
+        "default": "bg-muted border-transparent focus:border-primary focus:ring-1 focus:ring-primary rounded-none h-12 px-4 text-foreground placeholder:text-muted-foreground/50 transition-all"
+     }
+  },
+  "visual_enhancers": {
+    "textures": {
+        "noise": "bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay fixed inset-0 pointer-events-none z-50",
+        "grid": "bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"
+    },
+    "effects": {
+        "neon_glow": "shadow-[0_0_20px_rgba(57,255,20,0.3)]",
+        "text_glow": "drop-shadow-[0_0_10px_rgba(57,255,20,0.5)]"
+    }
+  },
+  "motion": {
+     "page_transition": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -20 },
+        "transition": { "duration": 0.4, "ease": "easeOut" }
+     },
+     "hover_lift": "hover:-translate-y-1 transition-transform duration-300 ease-out"
+  },
+  "assets": {
+    "images": {
+       "hero_bg": "https://images.unsplash.com/photo-1770513649465-2c60c8039806?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxmaXRuZXNzJTIwZ3ltJTIwd29ya291dCUyMGRhcmslMjBhZXN0aGV0aWMlMjBuZW9ufGVufDB8fHx8MTc3NDI4MTM1N3ww&ixlib=rb-4.1.0&q=85",
+       "workout_feature": "https://images.unsplash.com/photo-1712992031203-45538d32ab43?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxmaXRuZXNzJTIwZ3ltJTIwd29ya291dCUyMGRhcmslMjBhZXN0aGV0aWMlMjBuZW9ufGVufDB8fHx8MTc3NDI4MTM1N3ww&ixlib=rb-4.1.0&q=85",
+       "nutrition_feature": "https://images.pexels.com/photos/1192031/pexels-photo-1192031.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+       "sprint_feature": "https://images.pexels.com/photos/5961806/pexels-photo-5961806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+       "gym_interior": "https://images.unsplash.com/photo-1740895307943-7878df384db1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHw0fHxmaXRuZXNzJTIwZ3ltJTIwd29ya291dCUyMGRhcmslMjBhZXN0aGV0aWMlMjBuZW9ufGVufDB8fHx8MTc3NDI4MTM1N3ww&ixlib=rb-4.1.0&q=85",
+       "female_workout": "https://images.pexels.com/photos/136404/pexels-photo-136404.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+       "male_workout": "https://images.pexels.com/photos/13980220/pexels-photo-13980220.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "icons": {
+       "library": "lucide-react",
+       "style": "stroke-[1.5px]"
+    }
+  },
+  "libraries": {
+    "charts": "recharts",
+    "animations": "framer-motion",
+    "date": "date-fns",
+    "forms": "react-hook-form + zod"
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react', 'recharts', 'framer-motion', 'clsx', 'tailwind-merge' if not present.",
+    "Use 'Barlow Condensed' for all headings and 'Manrope' for body text. Import them via Google Fonts in index.css.",
+    "Implement the 'Noise' texture overlay in the main App layout to give a film-grain effect.",
+    "Use the neon green (#39FF14) sparingly for primary actions and active states. Do not overuse.",
+    "Ensure all backgrounds are #050505 (almost black) or #0A0A0A (card black). Avoid pure black #000000 for large surfaces to reduce eye strain.",
+    "Use 'data-testid' for all interactive elements.",
+    "For the dashboard, use the 'Bento Grid' layout strategy.",
+    "Marketing pages should feel like a high-end sports commercial—bold, aggressive, and motivational.",
+    "DO NOT use standard Shadcn cards; customize them to be sharp-edged (rounded-none or rounded-sm) with a subtle border glow on hover."
+  ],
+  "universal_guidelines": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN"
+  ]
+}
