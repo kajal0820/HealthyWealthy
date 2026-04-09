@@ -7,41 +7,48 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import { toast } from "sonner";
 
+
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
 
 export default function Dashboard({ token, user, onLogout }) {
   const [profile, setProfile] = useState(null);
   const [latestRec, setLatestRec] = useState(null);
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [todayProgress, setTodayProgress] = useState(null);
 
   useEffect(() => {
     fetchDashboardData();
   }, []);
 
-  const fetchDashboardData = async () => {
-    try {
-      const [profileRes, recRes, activitiesRes] = await Promise.all([
-        axios.get(`${BACKEND_URL}/api/users/profile`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }),
-        axios.get(`${BACKEND_URL}/api/recommendations/latest`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }).catch(() => ({ data: null })),
-        axios.get(`${BACKEND_URL}/api/activities`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }).catch(() => ({ data: [] })),
-      ]);
+const fetchDashboardData = async () => {
+  try {
+    const [profileRes, recRes, activitiesRes, todayRes] = await Promise.all([
+      axios.get(`${BACKEND_URL}/api/users/profile`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+      axios.get(`${BACKEND_URL}/api/recommendations/latest`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => ({ data: null })),
+      axios.get(`${BACKEND_URL}/api/activities`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => ({ data: [] })),
+      axios.get(`${BACKEND_URL}/api/daily-plans/today`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => ({ data: null }))
+    ]);
 
-      setProfile(profileRes.data);
-      setLatestRec(recRes.data);
-      setActivities(activitiesRes.data.slice(0, 5));
-    } catch (error) {
-      toast.error("Failed to load dashboard data");
-    } finally {
-      setLoading(false);
-    }
-  };
+    setProfile(profileRes.data);
+    setLatestRec(recRes.data);
+    setActivities(activitiesRes.data.slice(0, 5));
+    setTodayProgress(todayRes.data);
+  } catch (error) {
+    toast.error("Failed to load dashboard data");
+  } finally {
+    setLoading(false);
+  }
+};
 
   const generateRecommendation = async () => {
     try {
@@ -129,6 +136,63 @@ export default function Dashboard({ token, user, onLogout }) {
               </p>
             </div>
           </div>
+          {/* Today's Progress Section - NEW */}
+          {todayProgress && (
+  <div className="bg-card border border-border/20 p-8 mb-8">
+    <div className="flex items-center justify-between mb-6">
+      <div>
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight uppercase">
+          TODAY'S PROGRESS
+        </h2>
+        <p className="text-muted-foreground mt-2">
+          Day {todayProgress.dayNumber} of 30
+        </p>
+      </div>
+      <div className="text-right">
+        <p className="text-5xl font-black text-primary">
+          {Math.round(todayProgress.stats.completionRate)}%
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {todayProgress.stats.completedTasks}/{todayProgress.stats.totalTasks} tasks
+        </p>
+      </div>
+    </div>
+
+    <div className="w-full bg-muted rounded-full h-4 overflow-hidden mb-6">
+      <div 
+        className="bg-primary h-4 rounded-full transition-all"
+        style={{ width: `${todayProgress.stats.completionRate}%` }}
+      />
+    </div>
+
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+      <div className="bg-muted p-4">
+        <p className="text-xs text-muted-foreground uppercase mb-1">Exercises</p>
+        <p className="text-2xl font-bold">
+          {todayProgress.exercises.filter(e => e.completed).length}/{todayProgress.exercises.length}
+        </p>
+      </div>
+      <div className="bg-muted p-4">
+        <p className="text-xs text-muted-foreground uppercase mb-1">Meals</p>
+        <p className="text-2xl font-bold">
+          {todayProgress.meals.filter(m => m.completed).length}/{todayProgress.meals.length}
+        </p>
+      </div>
+      <div className="bg-muted p-4">
+        <p className="text-xs text-muted-foreground uppercase mb-1">Calories</p>
+        <p className="text-2xl font-bold text-primary">
+          {todayProgress.stats.caloriesConsumed}
+        </p>
+      </div>
+    </div>
+
+    <Link to="/todays-tasks">
+      <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 uppercase font-bold">
+        VIEW TODAY'S TASKS
+      </Button>
+    </Link>
+  </div>
+)}
 
           {/* AI Recommendation Section */}
           <div className="bg-card border border-border/20 p-8 mb-8">

@@ -9,6 +9,8 @@ import ProfileSetup from "@/pages/ProfileSetup";
 import Recommendations from "@/pages/Recommendations";
 import ActivityTracker from "@/pages/ActivityTracker";
 import ProgressHistory from "@/pages/ProgressHistory";
+import TodaysTasks from "@/pages/TodaysTasks";
+import DailyReport from "@/pages/DailyReport";
 import { Toaster } from "@/components/ui/sonner";
 
 function App() {
@@ -60,6 +62,14 @@ function App() {
           <Route 
             path="/dashboard" 
             element={token ? <Dashboard token={token} user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} 
+          />
+          <Route 
+            path="/todays-tasks" 
+            element={token ? <TodaysTasks token={token} user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} 
+          />
+          <Route 
+            path="/daily-report" 
+            element={token ? <DailyReport token={token} user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} 
           />
           <Route 
             path="/recommendations" 

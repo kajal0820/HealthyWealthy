@@ -1,5 +1,6 @@
+
 import { Link, useLocation } from "react-router-dom";
-import { LogOut, Home, Activity, TrendingUp, Sparkles } from "lucide-react";
+import { LogOut, Home, Activity, TrendingUp, Sparkles, CheckSquare, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Navbar({ user, onLogout }) {
@@ -7,8 +8,10 @@ export default function Navbar({ user, onLogout }) {
 
   const navItems = [
     { path: "/dashboard", label: "DASHBOARD", icon: <Home className="w-4 h-4" /> },
+    { path: "/todays-tasks", label: "TODAY", icon: <CheckSquare className="w-4 h-4" /> },
     { path: "/recommendations", label: "AI PLANS", icon: <Sparkles className="w-4 h-4" /> },
     { path: "/activities", label: "ACTIVITIES", icon: <Activity className="w-4 h-4" /> },
+    { path: "/daily-report", label: "REPORTS", icon: <BarChart3 className="w-4 h-4" /> },
     { path: "/progress", label: "PROGRESS", icon: <TrendingUp className="w-4 h-4" /> },
   ];
 
@@ -22,13 +25,13 @@ export default function Navbar({ user, onLogout }) {
             </h1>
           </Link>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4">
             {navItems.map((item) => (
               <Link key={item.path} to={item.path}>
                 <button
-                  className={`flex items-center gap-2 text-sm font-bold tracking-widest uppercase transition-colors ${
+                  className={`flex items-center gap-2 text-xs font-bold tracking-widest uppercase transition-colors px-3 py-2 ${
                     location.pathname === item.path
-                      ? "text-primary"
+                      ? "text-primary bg-primary/10"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -48,6 +51,24 @@ export default function Navbar({ user, onLogout }) {
             <LogOut className="w-4 h-4" />
             <span className="hidden md:inline">LOGOUT</span>
           </Button>
+        </div>
+
+        {/* Mobile Navigation */}
+        <div className="lg:hidden flex gap-2 mt-4 overflow-x-auto pb-2">
+          {navItems.map((item) => (
+            <Link key={item.path} to={item.path}>
+              <button
+                className={`flex items-center gap-2 text-xs font-bold tracking-widest uppercase transition-colors px-3 py-2 whitespace-nowrap ${
+                  location.pathname === item.path
+                    ? "text-primary bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            </Link>
+          ))}
         </div>
       </div>
     </nav>
