@@ -3,3 +3,5 @@ backend/target/
 backend/.idea/
 backend/*.iml
 backend/src/main/resources/application.properties  # hide API key
+
+*.class
