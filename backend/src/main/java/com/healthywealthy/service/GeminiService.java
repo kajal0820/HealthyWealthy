@@ -15,13 +15,15 @@ public class GeminiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    @Value("${gemini.api.url}")   // 👈 ADD THIS LINE HERE
+    @Value("${gemini.api.url}")
     private String apiUrl;
 
     private final OkHttpClient client;
     private final Gson gson;
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
-    
+
+
+
     public GeminiService() {
         this.client = new OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
@@ -29,38 +31,50 @@ public class GeminiService {
                 .build();
         this.gson = new Gson();
     }
-    
+
     public String generateRecommendation(String prompt) throws IOException {
-        String url = apiUrl;
-        
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new RuntimeException("Gemini API key not configured");
+        }
+
+        String url = apiUrl + "?key=" + apiKey;
+
         JsonObject requestBody = new JsonObject();
         JsonArray contents = new JsonArray();
         JsonObject content = new JsonObject();
         JsonArray parts = new JsonArray();
         JsonObject part = new JsonObject();
-        
+
         part.addProperty("text", prompt);
         parts.add(part);
         content.add("parts", parts);
         contents.add(content);
         requestBody.add("contents", contents);
-        
+
         RequestBody body = RequestBody.create(gson.toJson(requestBody), JSON);
         Request request = new Request.Builder()
                 .url(url)
                 .post(body)
                 .addHeader("Content-Type", "application/json")
-                .addHeader("x-goog-api-key", apiKey)
                 .build();
-        
+
         try (Response response = client.newCall(request).execute()) {
             if (!response.isSuccessful()) {
-                throw new IOException("Gemini API call failed: " + response.code() + " " + response.message());
+                String errorBody = response.body() != null ? response.body().string() : "No error details";
+                System.err.println("Gemini API Error: " + response.code() + " - " + errorBody);
+                throw new IOException("Gemini API call failed: " + response.code() + " - " + errorBody);
             }
-            
+
             String responseBody = response.body().string();
+            System.out.println("Gemini API Response: " + responseBody);
+
             JsonObject jsonResponse = gson.fromJson(responseBody, JsonObject.class);
-            
+
+            // Check if response has the expected structure
+            if (!jsonResponse.has("candidates") || jsonResponse.getAsJsonArray("candidates").size() == 0) {
+                throw new IOException("Invalid response from Gemini API: " + responseBody);
+            }
+
             return jsonResponse
                     .getAsJsonArray("candidates")
                     .get(0).getAsJsonObject()
@@ -70,35 +84,35 @@ public class GeminiService {
                     .get("text").getAsString();
         }
     }
-    
+
     public String generateWorkoutPlan(String goal, int age, double weight, String lifestyle, String workoutTime) throws IOException {
         String prompt = String.format(
-            "Generate a personalized workout plan for a person with the following details:\n" +
-            "Goal: %s\n" +
-            "Age: %d years\n" +
-            "Weight: %.1f kg\n" +
-            "Lifestyle: %s\n" +
-            "Preferred Workout Time: %s\n\n" +
-            "Provide a detailed 7-day workout routine with specific exercises, sets, reps, and rest periods. " +
-            "Format the response clearly with daily breakdowns.",
-            goal, age, weight, lifestyle, workoutTime
+                "Generate a personalized workout plan for a person with the following details:\n" +
+                        "Goal: %s\n" +
+                        "Age: %d years\n" +
+                        "Weight: %.1f kg\n" +
+                        "Lifestyle: %s\n" +
+                        "Preferred Workout Time: %s\n\n" +
+                        "Provide a detailed 7-day workout routine with specific exercises, sets, reps, and rest periods. " +
+                        "Format the response clearly with daily breakdowns.",
+                goal, age, weight, lifestyle, workoutTime
         );
-        
+
         return generateRecommendation(prompt);
     }
-    
+
     public String generateDietPlan(String goal, int age, double weight, String lifestyle) throws IOException {
         String prompt = String.format(
-            "Generate a personalized diet plan for a person with the following details:\n" +
-            "Goal: %s\n" +
-            "Age: %d years\n" +
-            "Weight: %.1f kg\n" +
-            "Lifestyle: %s\n\n" +
-            "Provide a detailed daily meal plan including breakfast, lunch, dinner, and snacks. " +
-            "Include calorie counts and macronutrient breakdown. Format the response clearly.",
-            goal, age, weight, lifestyle
+                "Generate a personalized diet plan for a person with the following details:\n" +
+                        "Goal: %s\n" +
+                        "Age: %d years\n" +
+                        "Weight: %.1f kg\n" +
+                        "Lifestyle: %s\n\n" +
+                        "Provide a detailed daily meal plan including breakfast, lunch, dinner, and snacks. " +
+                        "Include calorie counts and macronutrient breakdown. Format the response clearly.",
+                goal, age, weight, lifestyle
         );
-        
+
         return generateRecommendation(prompt);
     }
 }
